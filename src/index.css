@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  /* KROM App Shell Palette (DNA Card uses dynamic image-derived palette) */
+  --color-krom-cream: #F4F2ED;
+  --color-krom-cream-soft: #EDEAE2;
+  --color-krom-charcoal: #1C1B19;
+  --color-krom-charcoal-soft: #262421;
+  --color-krom-sand: #D8D5CD;
+  --color-krom-sand-dark: #34322E;
+  --color-krom-lime: #E0FF66;
+  --color-krom-red: #E31B1B;
+
+  /* Typography Stack */
+  --font-display: "Anton", "Oswald", "Impact", sans-serif;
+  --font-condensed: "Oswald", "Anton", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Barlow Semi Condensed", "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif-editorial: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+}
+
+:root {
+  color-scheme: light;
+  background-color: var(--color-krom-cream);
+  color: var(--color-krom-charcoal);
+  font-family: var(--font-sans);
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Fully hidden scrollbar — scrolling via wheel/trackpad/touch/keyboard stays intact */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-krom-cream);
+  color: var(--color-krom-charcoal);
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--color-krom-lime);
+  color: var(--color-krom-charcoal);
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+:where(a:any-link, button, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--color-krom-red);
+  outline-offset: 3px;
+}
+
+.krom-dark-surface :where(a:any-link, button, input, select, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--color-krom-lime);
+  outline-offset: 3px;
+}
+
+/* Real frosted pebbled-glass texture overlay masked to card perimeter (CalmCore clear center) */
+.dna-glass-edge {
+  background-image: url('/textures/frosted-glass.jpg');
+  background-size: cover;
+  background-position: center;
+  mix-blend-mode: soft-light;
+  opacity: 0.58;
+  mask-image: radial-gradient(ellipse 64% 58% at 52% 32%, transparent 38%, rgba(0, 0, 0, 0.72) 78%, #000 100%);
+  -webkit-mask-image: radial-gradient(ellipse 64% 58% at 52% 32%, transparent 38%, rgba(0, 0, 0, 0.72) 78%, #000 100%);
+}
+
+/* Subtle slow drift animation for editorial geometric accents */
+@keyframes krom-slow-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-krom-drift {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: krom-slow-drift 9s ease-in-out infinite;
+  }
+}
+
+/* Native range slider layered transparently over Before/After wipe */
+input[type="range"].krom-wipe-input {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  cursor: ew-resize;
+}
+
+input[type="range"].krom-wipe-input::-webkit-slider-runnable-track {
+  background: transparent;
+  border: 0;
+  height: 100%;
+}
+
+input[type="range"].krom-wipe-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 100%;
+  background: transparent;
+  border: 0;
+}
+
+input[type="range"].krom-wipe-input::-moz-range-track {
+  background: transparent;
+  border: 0;
+  height: 100%;
+}
+
+input[type="range"].krom-wipe-input::-moz-range-thumb {
+  width: 44px;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+input[type="range"].krom-wipe-input:focus-visible {
+  outline: 2px solid var(--color-krom-lime);
+  outline-offset: -2px;
+}
+
+.tabular-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
