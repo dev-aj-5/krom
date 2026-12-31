@@ -806,7 +806,9 @@ export function LandingPage() {
                   <ul className="mt-4 space-y-2.5 text-[13.5px] font-medium text-[#F4F2ED]/85">
                     <li>
                       <a
-                        href="#instagram"
+                        href="https://www.instagram.com/krom.biz/"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 transition-colors hover:text-[#E0FF66]"
                       >
                         Instagram
@@ -815,7 +817,9 @@ export function LandingPage() {
                     </li>
                     <li>
                       <a
-                        href="#x"
+                        href="https://x.com/hey_Ariesx"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 transition-colors hover:text-[#E0FF66]"
                       >
                         X
@@ -824,7 +828,9 @@ export function LandingPage() {
                     </li>
                     <li>
                       <a
-                        href="#github"
+                        href="https://github.com/dev-aj-5/krom"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 transition-colors hover:text-[#E0FF66]"
                       >
                         GitHub
@@ -841,7 +847,7 @@ export function LandingPage() {
                   </h3>
                   <ul className="mt-4 space-y-2.5 text-[13.5px] font-medium text-[#F4F2ED]/85">
                     <li>
-                      <a href="mailto:hello@krom.app" className="transition-colors hover:text-[#E0FF66]">
+                      <a href="mailto:creator@krom.works" className="transition-colors hover:text-[#E0FF66]">
                         Connect
                       </a>
                     </li>

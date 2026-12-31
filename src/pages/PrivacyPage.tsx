@@ -3,7 +3,7 @@ import { ArrowLeft } from 'lucide-react'
 import { KromMark } from '@/components/krom/KromMark'
 
 const EFFECTIVE_DATE = 'December 27, 2026'
-const CONTACT_EMAIL = 'hello@krom.app'
+const CONTACT_EMAIL = 'creator@krom.works'
 
 interface PolicySection {
   id: string

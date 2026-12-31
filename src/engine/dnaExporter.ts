@@ -567,7 +567,7 @@ export async function exportDnaCardPng(opts: ExportDnaOptions): Promise<ExportDn
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-+|-+$/g, '')
       .slice(0, 32) || 'krom-dna'
-  const filename = `${slug}-${aspectMode.replace(':', 'x')}-${actualScale}x.png`
+  const filename = `KROM_${slug}_DNA_${aspectMode.replace(':', 'x')}.png`
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url

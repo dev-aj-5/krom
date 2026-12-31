@@ -165,19 +165,37 @@ function hashId(seed: string): string {
 }
 
 function buildFinishingNote(lumaAvg: number, shadowMood: string, highlightMood: string, chromaAvg: number): string {
-  if (lumaAvg < 38) {
-    return 'Lift shadows gently to preserve dark texture. Pair with subtle 35mm grain.'
+  // Slot A: Exposure / luma guidance
+  let exposureNote: string
+  if (lumaAvg < 34) {
+    exposureNote = 'Low-key frame — lift black point slightly to keep shadow detail.'
+  } else if (lumaAvg < 46) {
+    exposureNote = 'Dense shadows carry the mood; avoid crushing them further.'
+  } else if (lumaAvg > 66) {
+    exposureNote = 'High-key exposure — soften highlight roll-off to keep skies intact.'
+  } else if (lumaAvg > 56) {
+    exposureNote = 'Bright midtones; pull highlights back gently for filmic density.'
+  } else {
+    exposureNote = 'Balanced exposure curve with room to shape midtone contrast.'
   }
-  if (lumaAvg > 64) {
-    return 'Ease highlight roll-off to keep skies filmic. Light vignette centers the eye.'
-  }
+
+  // Slot B: Color mood / saturation guidance
+  let colorNote: string
   if (shadowMood.includes('TEAL') && (highlightMood.includes('AMBER') || highlightMood.includes('GOLD'))) {
-    return 'Light halation on practicals accentuates natural cool-warm separation.'
+    colorNote = 'Subtle halation sharpens the cool-warm split.'
+  } else if (chromaAvg > 0.1) {
+    colorNote = 'Trim vivid saturation slightly so skin stays believable.'
+  } else if (chromaAvg < 0.035) {
+    colorNote = 'Restrained palette — fine 35mm grain completes the texture.'
+  } else if (shadowMood.includes('TEAL') || shadowMood.includes('BLUE') || shadowMood.includes('COOL')) {
+    colorNote = 'Cool shadow bias pairs cleanly with warm practical lights.'
+  } else if (highlightMood.includes('AMBER') || highlightMood.includes('GOLD') || highlightMood.includes('WARM')) {
+    colorNote = 'Warm highlights anchor the look; keep a touch of vignette.'
+  } else {
+    colorNote = 'Keep sharpening minimal and finish with light grain.'
   }
-  if (chromaAvg > 0.09) {
-    return 'Trim saturation slightly on vivid footage to preserve filmic depth.'
-  }
-  return 'Balanced midtone contrast. Fine grain completes the look effortlessly.'
+
+  return `${exposureNote} ${colorNote}`
 }
 
 function formatDateStamp(): string {

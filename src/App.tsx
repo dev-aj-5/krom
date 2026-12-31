@@ -1,13 +1,24 @@
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import Lenis from 'lenis'
 import { TopNav } from '@/components/krom/TopNav'
 import { LandingPage } from '@/pages/LandingPage'
-import { StudioPage } from '@/pages/StudioPage'
-import { GuidePage } from '@/pages/GuidePage'
-import { MethodPage } from '@/pages/MethodPage'
-import { PrivacyPage } from '@/pages/PrivacyPage'
-import { TermsPage } from '@/pages/TermsPage'
+
+const StudioPage = lazy(() =>
+  import('@/pages/StudioPage').then((m) => ({ default: m.StudioPage })),
+)
+const GuidePage = lazy(() =>
+  import('@/pages/GuidePage').then((m) => ({ default: m.GuidePage })),
+)
+const MethodPage = lazy(() =>
+  import('@/pages/MethodPage').then((m) => ({ default: m.MethodPage })),
+)
+const PrivacyPage = lazy(() =>
+  import('@/pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage })),
+)
+const TermsPage = lazy(() =>
+  import('@/pages/TermsPage').then((m) => ({ default: m.TermsPage })),
+)
 
 const ROUTE_TITLES: Record<string, string> = {
   '/': 'KROM | Everything else is a filter.',
@@ -74,14 +85,16 @@ function AppShell() {
         Skip to main content
       </a>
       {!isStudio && <TopNav />}
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/studio" element={<StudioPage />} />
-        <Route path="/guide" element={<GuidePage />} />
-        <Route path="/method" element={<MethodPage />} />
-        <Route path="/privacy" element={<PrivacyPage />} />
-        <Route path="/terms" element={<TermsPage />} />
-      </Routes>
+      <Suspense fallback={null}>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/studio" element={<StudioPage />} />
+          <Route path="/guide" element={<GuidePage />} />
+          <Route path="/method" element={<MethodPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+        </Routes>
+      </Suspense>
     </>
   )
 }

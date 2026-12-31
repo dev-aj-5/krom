@@ -252,8 +252,7 @@ export function formatCubeFile(lut: Lut3D, title: string): string {
   const total = N * N * N
   const lines = new Array<string>(total + 6)
 
-  // Comment kept domain-free per user instruction until custom domain is ready
-  lines[0] = '# Created with KROM | Everything else is a filter.'
+  lines[0] = '# Created with KROM (https://krom.works) | Everything else is a filter.'
   lines[1] = `TITLE "${safeTitle}"`
   lines[2] = `LUT_3D_SIZE ${N}`
   lines[3] = 'DOMAIN_MIN 0.0 0.0 0.0'
@@ -274,7 +273,7 @@ export function downloadCubeFile(lut: Lut3D, title: string, suffix = ''): string
   const text = formatCubeFile(lut, title)
   const blob = new Blob([text], { type: 'text/plain;charset=utf-8' })
   const url = URL.createObjectURL(blob)
-  const filename = `${slugifyFilename(title)}${suffix}-${lut.size}pt.cube`
+  const filename = `KROM_${slugifyFilename(title)}${suffix}_${lut.size}pt.cube`
   const a = document.createElement('a')
   a.href = url
   a.download = filename

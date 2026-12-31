@@ -1,32 +1,40 @@
-# React + TypeScript + Vite
+# KROM
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+> Everything else is a *filter.*
 
-Currently, two official plugins are available:
+Extract clean, skin-tone-safe **`.cube` 3D LUTs** (`17³` / `33³` / `65³`) and shareable **Color DNA cards** (`5:7` / `4:5` / `9:16` PNG) from any film still or reference frame — 100% in your browser. Zero uploads, zero logins.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Live:** [krom.works](https://krom.works)
 
-## React Compiler
+## What It Does
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Standard Mode:** Drop a reference still, tune strength, keep skin tones protected, and export a ready-to-use `.cube` LUT.
+- **Pro Mode:** Match a reference still directly against your own footage frame with input profile decoding (`Rec.709`, `S-Log3`, `C-Log`, `V-Log`, `Flat`), live before/after wipe, and an RGB Parade scope.
+- **Color DNA Card:** Generates a dynamic poster card from the frame's own palette (no hardcoded colors) and exports high-res PNGs straight from `<canvas>`.
+- **Timeline Guides:** Step-by-step `.cube` loading paths for DaVinci Resolve, Premiere Pro, Final Cut Pro, CapCut, and After Effects.
 
-## Expanding the Oxlint configuration
+## Stack
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+- React + TypeScript + Vite
+- Tailwind CSS v4 + Motion + Lenis
+- Pure client-side Canvas & color pipeline (no backend required)
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Local Development
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Build for production:
+
+```bash
+npx tsc -b && npm run build
+```
+
+## Links
+
+- **Site:** [krom.works](https://krom.works)
+- **Instagram:** [@krom.biz](https://www.instagram.com/krom.biz/)
+- **X:** [@hey_Ariesx](https://x.com/hey_Ariesx)
+- **Contact:** creator@krom.works
