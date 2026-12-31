@@ -38,3 +38,9 @@ npx tsc -b && npm run build
 - **Instagram:** [@krom.biz](https://www.instagram.com/krom.biz/)
 - **X:** [@hey_Ariesx](https://x.com/hey_Ariesx)
 - **Contact:** creator@krom.works
+
+## License
+
+[GNU AGPLv3](./LICENSE) © 2026 Abhijeet Chaudhary
+
+*The `KROM` name, tagline, and gothic `K` mark are not granted under this code license.*
